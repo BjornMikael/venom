@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+
+{% block title %}Articles - Riepu Writer{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="header-section">
+        <h1>📚 Articles</h1>
+        <div class="stats" id="stats">
+            <span class="stat-item">Total: <strong id="stat-total">0</strong></span>
+            <span class="stat-item">Drafts: <strong id="stat-drafts">0</strong></span>
+            <span class="stat-item">Published: <strong id="stat-published">0</strong></span>
+        </div>
+    </div>
+
+    <div class="actions">
+        <a href="/editor" class="btn btn-primary">✍️ New Article</a>
+        <div class="filter-tabs">
+            <button class="filter-tab active" data-filter="all">All</button>
+            <button class="filter-tab" data-filter="draft">Drafts</button>
+            <button class="filter-tab" data-filter="published">Published</button>
+            <button class="filter-tab" data-filter="future">Scheduled</button>
+        </div>
+    </div>
+
+    <div class="articles-list" id="articles-list">
+        <p class="loading">Loading articles...</p>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/index.js') }}"></script>
+{% endblock %}

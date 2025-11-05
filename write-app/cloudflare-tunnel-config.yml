@@ -1,0 +1,20 @@
+# This is the updated Cloudflare Tunnel configuration
+# Add this to your existing /etc/cloudflared/config.yml
+
+tunnel: YOUR-TUNNEL-ID
+credentials-file: /root/.cloudflared/YOUR-TUNNEL-ID.json
+
+ingress:
+  # Write service (new)
+  - hostname: write.riepu.fi
+    service: http://localhost:8003
+
+  # Admin dashboard (existing)
+  - hostname: admin.riepu.fi
+    service: http://localhost:8002
+
+  # Covers CDN is handled by Cloudflare Workers, not tunnel
+  # Photos CDN is handled by Cloudflare Workers, not tunnel
+
+  # Catch-all rule (required)
+  - service: http_status:404

@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Editor - Riepu Writer{% endblock %}
+
+{% block content %}
+<div class="container">
+    <div class="editor-header">
+        <h1>{% if article %}Edit Article{% else %}New Article{% endif %}</h1>
+        <div class="editor-actions">
+            <button id="save-btn" class="btn btn-secondary">💾 Save</button>
+            <button id="save-draft-btn" class="btn btn-secondary">☁️ Save to Drive</button>
+            <button id="publish-btn" class="btn btn-primary">🚀 Publish</button>
+            <a href="/" class="btn btn-text">← Back</a>
+        </div>
+    </div>
+
+    <div class="editor-form">
+        <input type="hidden" id="article-id" value="{% if article %}{{ article.id }}{% endif %}">
+
+        <div class="form-group">
+            <label for="title">Title</label>
+            <input type="text" id="title" class="form-control" placeholder="Article title..."
+                   value="{% if article %}{{ article.title }}{% endif %}">
+        </div>
+
+        <div class="form-row">
+            <div class="form-group">
+                <label for="author">Author</label>
+                <input type="text" id="author" class="form-control" placeholder="Your name"
+                       value="{% if article %}{{ article.author }}{% endif %}">
+            </div>
+
+            <div class="form-group">
+                <label for="category">Category</label>
+                <input type="text" id="category" class="form-control" placeholder="Category"
+                       value="{% if article %}{{ article.category }}{% endif %}">
+            </div>
+
+            <div class="form-group">
+                <label for="tags">Tags</label>
+                <input type="text" id="tags" class="form-control" placeholder="tag1, tag2, tag3"
+                       value="{% if article %}{{ article.tags }}{% endif %}">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="content">Content (Markdown)</label>
+            <textarea id="content" class="form-control">{% if article %}{{ article.content }}{% endif %}</textarea>
+        </div>
+
+        <div class="form-group">
+            <label>Status</label>
+            <div class="status-badge status-{{ article.status if article else 'draft' }}">
+                {% if article %}{{ article.status }}{% else %}draft{% endif %}
+            </div>
+            {% if article and article.wordpress_url %}
+            <div class="wordpress-link">
+                <a href="{{ article.wordpress_url }}" target="_blank">View on WordPress →</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+    <div class="publish-modal" id="publish-modal">
+        <div class="modal-content">
+            <h2>Publish Article</h2>
+            <p>Choose how to publish your article:</p>
+
+            <div class="form-group">
+                <label>
+                    <input type="radio" name="publish-type" value="publish" checked>
+                    Publish immediately
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="radio" name="publish-type" value="draft">
+                    Save as draft on WordPress
+                </label>
+            </div>
+
+            <div class="form-group">
+                <label>
+                    <input type="radio" name="publish-type" value="future">
+                    Schedule for later
+                </label>
+            </div>
+
+            <div class="form-group" id="schedule-date-group" style="display: none;">
+                <label for="schedule-date">Schedule Date & Time</label>
+                <input type="datetime-local" id="schedule-date" class="form-control">
+            </div>
+
+            <div class="modal-actions">
+                <button id="confirm-publish-btn" class="btn btn-primary">Publish</button>
+                <button id="cancel-publish-btn" class="btn btn-text">Cancel</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="{{ url_for('static', filename='js/editor.js') }}"></script>
+{% endblock %}

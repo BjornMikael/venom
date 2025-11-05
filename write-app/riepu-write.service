@@ -1,0 +1,29 @@
+[Unit]
+Description=Riepu Write Service - Article Management System
+After=network.target postgresql.service
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/root/riepu-complete-system/write-app
+Environment="PATH=/root/riepu-complete-system/write-app/venv/bin"
+Environment="FLASK_APP=app.py"
+Environment="SECRET_KEY=your-secret-key-change-this"
+Environment="DATABASE_URL=postgresql://riepu:riepu@localhost/riepu_reviews"
+Environment="GDRIVE_CREDENTIALS_PATH=/root/riepu-complete-system/review-bot/credentials.json"
+Environment="GDRIVE_TOKEN_PATH=/root/riepu-complete-system/review-bot/token.pickle"
+Environment="WORDPRESS_URL=https://riepu.fi"
+Environment="WORDPRESS_USERNAME=your-wordpress-username"
+Environment="WORDPRESS_PASSWORD=your-wordpress-password"
+Environment="PORT=8003"
+
+ExecStart=/root/riepu-complete-system/write-app/venv/bin/python app.py
+
+Restart=always
+RestartSec=10
+
+StandardOutput=append:/var/log/riepu-write.log
+StandardError=append:/var/log/riepu-write-error.log
+
+[Install]
+WantedBy=multi-user.target
